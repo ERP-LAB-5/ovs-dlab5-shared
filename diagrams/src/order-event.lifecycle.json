@@ -1,57 +1,189 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "diagram_type": "lifecycle",
   "meta": {
     "title": "One order event: from received to in the ERP, and every way it can fail",
     "output": "diagrams/order-event.html",
     "quality_profile": "showcase"
   },
-  "lanes": [
-    { "id": "main", "label": "The connector, on its own" },
-    { "id": "retry", "label": "Automatic retry" },
-    { "id": "person", "label": "A person decides" },
-    { "id": "terminal", "label": "Ends" }
+  "mainPath": [
+    "received",
+    "stored",
+    "translating",
+    "writing",
+    "inerp"
   ],
   "states": [
-    { "id": "received", "type": "start", "label": "Received", "sublabel": "signature checked", "lane": "main", "col": 0, "step": "01" },
-    { "id": "stored", "type": "active", "label": "Stored", "sublabel": "in the inbox", "lane": "main", "col": 1, "step": "02" },
-    { "id": "translating", "type": "decision", "label": "Translating", "sublabel": "twin mappings", "lane": "main", "col": 2, "step": "03" },
-    { "id": "writing", "type": "active", "label": "Writing", "sublabel": "write contract", "lane": "main", "col": 3, "step": "04" },
-    { "id": "inerp", "type": "success", "label": "In the ERP", "sublabel": "read back, counted", "lane": "main", "col": 4, "step": "05" },
-    { "id": "retrying", "type": "waiting", "label": "Retrying", "sublabel": "back-off, N times", "lane": "retry", "col": 3, "tag": "automatic" },
-    { "id": "dead", "type": "failure", "label": "Dead letter", "sublabel": "nothing half-written", "lane": "person", "col": 2, "tag": "stopped" },
-    { "id": "finding", "type": "waiting", "label": "Finding raised", "sublabel": "with its diagnosis", "lane": "person", "col": 3, "tag": "Mission Control" },
-    { "id": "replay", "type": "active", "label": "Replayed", "sublabel": "after an approved fix", "lane": "person", "col": 4, "tag": "approved" },
-    { "id": "duplicate", "type": "neutral", "label": "Duplicate dropped", "sublabel": "seen before", "lane": "terminal", "col": 1 },
-    { "id": "closed", "type": "failure", "label": "Closed by a person", "sublabel": "entered by hand, noted", "lane": "terminal", "col": 3 }
+    {
+      "id": "received",
+      "type": "start",
+      "label": "Received",
+      "sublabel": "signature checked",
+      "step": "01"
+    },
+    {
+      "id": "stored",
+      "type": "active",
+      "label": "Stored",
+      "sublabel": "in the inbox",
+      "step": "02"
+    },
+    {
+      "id": "translating",
+      "type": "decision",
+      "label": "Translating",
+      "sublabel": "twin mappings",
+      "step": "03"
+    },
+    {
+      "id": "writing",
+      "type": "active",
+      "label": "Writing",
+      "sublabel": "write contract",
+      "step": "04"
+    },
+    {
+      "id": "inerp",
+      "type": "success",
+      "label": "In the ERP",
+      "sublabel": "read back, counted",
+      "step": "05"
+    },
+    {
+      "id": "retrying",
+      "type": "waiting",
+      "label": "Retrying",
+      "sublabel": "back-off, N times",
+      "tag": "automatic"
+    },
+    {
+      "id": "dead",
+      "type": "failure",
+      "label": "Dead letter",
+      "sublabel": "nothing half-written",
+      "tag": "stopped"
+    },
+    {
+      "id": "finding",
+      "type": "waiting",
+      "label": "Finding raised",
+      "sublabel": "with its diagnosis",
+      "tag": "Mission Control"
+    },
+    {
+      "id": "replay",
+      "type": "active",
+      "label": "Replayed",
+      "sublabel": "after an approved fix",
+      "tag": "approved"
+    },
+    {
+      "id": "duplicate",
+      "type": "neutral",
+      "label": "Duplicate dropped",
+      "sublabel": "seen before"
+    },
+    {
+      "id": "closed",
+      "type": "failure",
+      "label": "Closed by a person",
+      "sublabel": "entered by hand, noted"
+    }
   ],
   "transitions": [
-    { "from": "received", "to": "stored" },
-    { "from": "stored", "to": "translating" },
-    { "from": "translating", "to": "writing" },
-    { "from": "writing", "to": "inerp" },
-    { "from": "stored", "to": "duplicate", "variant": "dashed", "label": "same key" },
-    { "from": "writing", "to": "retrying", "variant": "dashed", "label": "timeout" },
-    { "from": "retrying", "to": "writing", "label": "back-off" },
-    { "from": "retrying", "to": "dead", "variant": "security", "label": "N failures" },
-    { "from": "translating", "to": "dead", "variant": "security", "label": "unknown SKU" },
-    { "from": "dead", "to": "finding", "label": "raised" },
-    { "from": "finding", "to": "replay", "variant": "emphasis", "label": "fix approved" },
-    { "from": "replay", "to": "stored", "variant": "emphasis", "label": "re-queued" },
-    { "from": "finding", "to": "closed", "variant": "security", "label": "closed" }
+    {
+      "from": "received",
+      "to": "stored"
+    },
+    {
+      "from": "stored",
+      "to": "translating"
+    },
+    {
+      "from": "translating",
+      "to": "writing"
+    },
+    {
+      "from": "writing",
+      "to": "inerp"
+    },
+    {
+      "from": "stored",
+      "to": "duplicate",
+      "variant": "dashed",
+      "label": "same key"
+    },
+    {
+      "from": "writing",
+      "to": "retrying",
+      "variant": "dashed",
+      "label": "timeout"
+    },
+    {
+      "from": "retrying",
+      "to": "writing",
+      "label": "back-off"
+    },
+    {
+      "from": "retrying",
+      "to": "dead",
+      "variant": "security",
+      "label": "N failures"
+    },
+    {
+      "from": "translating",
+      "to": "dead",
+      "variant": "security",
+      "label": "unknown SKU"
+    },
+    {
+      "from": "dead",
+      "to": "finding",
+      "label": "raised"
+    },
+    {
+      "from": "finding",
+      "to": "replay",
+      "variant": "emphasis",
+      "label": "fix approved"
+    },
+    {
+      "from": "replay",
+      "to": "stored",
+      "variant": "emphasis",
+      "label": "re-queued"
+    },
+    {
+      "from": "finding",
+      "to": "closed",
+      "variant": "security",
+      "label": "closed"
+    }
   ],
   "cards": [
-    { "dot": "cyan", "title": "The connector runs alone", "items": [
-      "Received, stored, translated, written and read back without anyone",
-      "A duplicate is dropped by its key, never processed twice"
-    ] },
-    { "dot": "amber", "title": "Failures are events", "items": [
-      "A passing failure (a timeout, a rate limit) is retried with back-off",
-      "A lasting one stops as a dead letter, and the ERP is left untouched"
-    ] },
-    { "dot": "rose", "title": "People decide", "items": [
-      "Detection and diagnosis are automatic; the fix is a plan a person approves",
-      "A replay goes through the same inbox, so it is idempotent too"
-    ] }
+    {
+      "dot": "cyan",
+      "title": "The connector runs alone",
+      "items": [
+        "Received, stored, translated, written and read back without anyone",
+        "A duplicate is dropped by its key, never processed twice"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Failures are events",
+      "items": [
+        "A passing failure (a timeout, a rate limit) is retried with back-off",
+        "A lasting one stops as a dead letter, and the ERP is left untouched"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "People decide",
+      "items": [
+        "Detection and diagnosis are automatic; the fix is a plan a person approves",
+        "A replay goes through the same inbox, so it is idempotent too"
+      ]
+    }
   ]
 }
