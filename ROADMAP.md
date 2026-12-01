@@ -3,7 +3,9 @@
 Where OntoVibeShift is heading: what is done, what is next, and what is only
 an idea. Each step links to the decision behind it.
 
-## Now: v1 on ovs.dlab5.net
+## Now: Rosetta (1.x), on ovs.dlab5.net
+
+Rosetta takes a shop live: one truth in business words, the ERP's terms and the shop's, written through one path a person approves.
 
 - A simpler cloud: proxy, gate and store, with one write path to Shopify
   ([ADR-0003](adr/0003-v1-the-cloud-is-proxy-gate-and-store.md)). Done on stage.
@@ -27,7 +29,7 @@ an idea. Each step links to the decision behind it.
   4. the edge takes the edge layer.
 - Diagrams of organizations, the single write path and the story handoff.
 
-## 2.0: stay live
+## Exo (2.0): stay live
 
 Beyond the go-live: running the shop day after day, with the ERP, its sandbox and the shop
 connected ([ADR-0006](adr/0006-stay-live-the-erp-corrected-by-rehearsed-plans.md)).
