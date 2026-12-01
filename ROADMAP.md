@@ -27,6 +27,23 @@ an idea. Each step links to the decision behind it.
   4. the edge takes the edge layer.
 - Diagrams of organizations, the single write path and the story handoff.
 
+## 2.0: stay live
+
+Beyond the go-live: running the shop day after day, with the ERP, its sandbox and the shop
+connected ([ADR-0006](adr/0006-stay-live-the-erp-corrected-by-rehearsed-plans.md)).
+
+1. A connection has a role: master or rehearsal. A live read names the instance it reads, and
+   reads production when it names none.
+2. ERP corrections through a write contract: rehearsed on the sandbox, then run on production with
+   the same plan, and undone by keeping the previous values.
+3. claude.ai proposes a plan as a draft and follows it. A person still approves on the site.
+4. Skills for routine work, served by the connector and reading the decisions first: a weekly
+   operations report, onboarding a new design, turning a gap into a fix, drift and releases.
+5. The order connector: deterministic, on the twin's mappings, with its health on Mission Control.
+6. A diagram of the three systems, the twin beside the live graph, and the rehearsal path.
+
+Open: limited-edition counts need stock, which the shop does not track for migrated products.
+
 ## Later
 
 - The lifecycle phase runners.
