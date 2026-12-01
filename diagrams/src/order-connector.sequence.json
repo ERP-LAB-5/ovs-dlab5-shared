@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "The order connector: a paid order from the shop to the ERP",
+    "output": "diagrams/order-connector.html",
+    "viewBox": [
+      1080,
+      696
+    ],
+    "column_fit": "spread",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "emphasis": {
+          "label": "The order's main path"
+        },
+        "security": {
+          "label": "A write, through the write contract"
+        },
+        "dashed": {
+          "label": "Catch-up and health, in the background"
+        },
+        "return": {
+          "label": "An answer"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "shop",
+      "type": "external",
+      "label": "Shopify",
+      "sublabel": "the live shop"
+    },
+    {
+      "id": "receiver",
+      "type": "security",
+      "label": "Receiver",
+      "sublabel": "signature check"
+    },
+    {
+      "id": "inbox",
+      "type": "database",
+      "label": "Inbox",
+      "sublabel": "one row per event"
+    },
+    {
+      "id": "reconciler",
+      "type": "backend",
+      "label": "Reconciler",
+      "sublabel": "every 15 to 30 min"
+    },
+    {
+      "id": "translator",
+      "type": "backend",
+      "label": "Translator",
+      "sublabel": "pinned mappings"
+    },
+    {
+      "id": "writer",
+      "type": "cloud",
+      "label": "ERP writer",
+      "sublabel": "its own key"
+    },
+    {
+      "id": "erp",
+      "type": "external",
+      "label": "Odoo",
+      "sublabel": "the master"
+    },
+    {
+      "id": "health",
+      "type": "messagebus",
+      "label": "Health",
+      "sublabel": "Mission Control"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 262,
+      "label": "Deliver"
+    },
+    {
+      "from": 270,
+      "to": 352,
+      "label": "Catch up"
+    },
+    {
+      "from": 360,
+      "to": 556,
+      "label": "Translate and write"
+    }
+  ],
+  "messages": [
+    {
+      "id": "hook",
+      "from": "shop",
+      "to": "receiver",
+      "y": 166,
+      "label": "orders/paid webhook",
+      "variant": "emphasis"
+    },
+    {
+      "id": "store",
+      "from": "receiver",
+      "to": "inbox",
+      "y": 194,
+      "label": "store event, unique key",
+      "variant": "emphasis"
+    },
+    {
+      "id": "seen",
+      "from": "inbox",
+      "to": "receiver",
+      "y": 222,
+      "label": "new, or already seen",
+      "variant": "return"
+    },
+    {
+      "id": "ack",
+      "from": "receiver",
+      "to": "shop",
+      "y": 250,
+      "label": "200 within seconds",
+      "variant": "return"
+    },
+    {
+      "id": "since",
+      "from": "reconciler",
+      "to": "shop",
+      "y": 284,
+      "label": "orders updated since last run",
+      "variant": "dashed"
+    },
+    {
+      "id": "found",
+      "from": "shop",
+      "to": "reconciler",
+      "y": 312,
+      "label": "orders",
+      "variant": "return"
+    },
+    {
+      "id": "missing",
+      "from": "reconciler",
+      "to": "inbox",
+      "y": 340,
+      "label": "store the missed ones",
+      "variant": "dashed"
+    },
+    {
+      "id": "next",
+      "from": "inbox",
+      "to": "translator",
+      "y": 374,
+      "label": "next event",
+      "variant": "emphasis"
+    },
+    {
+      "id": "payload",
+      "from": "translator",
+      "to": "writer",
+      "y": 402,
+      "label": "sale order, mapping vN",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lookup",
+      "from": "writer",
+      "to": "erp",
+      "y": 430,
+      "label": "find by external id",
+      "variant": "default"
+    },
+    {
+      "id": "none",
+      "from": "erp",
+      "to": "writer",
+      "y": 458,
+      "label": "not there yet",
+      "variant": "return"
+    },
+    {
+      "id": "write",
+      "from": "writer",
+      "to": "erp",
+      "y": 486,
+      "label": "order, confirm, invoice, payment",
+      "variant": "security"
+    },
+    {
+      "id": "done",
+      "from": "writer",
+      "to": "inbox",
+      "y": 514,
+      "label": "mark done",
+      "variant": "default"
+    },
+    {
+      "id": "counts",
+      "from": "writer",
+      "to": "health",
+      "y": 542,
+      "label": "counts, lag, no customer data",
+      "variant": "dashed"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "receiver",
+      "from": 161,
+      "to": 256,
+      "type": "security"
+    },
+    {
+      "participant": "inbox",
+      "from": 189,
+      "to": 228,
+      "type": "database"
+    },
+    {
+      "participant": "reconciler",
+      "from": 279,
+      "to": 346,
+      "type": "backend"
+    },
+    {
+      "participant": "translator",
+      "from": 369,
+      "to": 408,
+      "type": "backend"
+    },
+    {
+      "participant": "writer",
+      "from": 397,
+      "to": 548,
+      "type": "cloud"
+    },
+    {
+      "participant": "erp",
+      "from": 425,
+      "to": 492,
+      "type": "external"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Idempotent at every step",
+      "items": [
+        "The inbox keeps one row per topic and order: a second delivery is answered and dropped",
+        "The ERP order carries an external id, so a replay finds it instead of making a second one",
+        "The shop is answered before any ERP work, so slow writes never cause retries"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Webhooks are not enough",
+      "items": [
+        "Shopify may deliver twice, out of order, or not at all",
+        "The reconciler asks for every order updated since its last run and fills the gaps",
+        "A subscription the shop dropped shows as lag on Mission Control"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Isolated from the AI",
+      "items": [
+        "No chat or agent can call the connector, and no MCP tool reaches it",
+        "Its mappings change only by an approved plan, rehearsed on the ERP sandbox",
+        "Customer data passes through and never lands in the twin"
+      ]
+    }
+  ]
+}

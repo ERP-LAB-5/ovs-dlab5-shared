@@ -40,3 +40,25 @@ The decisions in detail are ovs-dlab5-net's ADR-0044 and ADR-0045.
 - An ERP connection has a role, master or rehearsal, and a workspace may hold one of each.
 - The order connector is a new component with its own key, and it needs its own security review
   before production.
+
+## How the order connector is built
+
+From patterns that are long proven, not from a ready-made connector:
+
+- **A translator over a canonical model.** The twin is the model, and its mappings name their
+  transforms from a closed list.
+- **An idempotent receiver.** The inbox keeps one row per topic and order. The ERP order carries an
+  external id, so a replay finds it instead of making a second one.
+- **Webhooks plus reconciliation.** The shop can deliver an event twice, out of order, or not at
+  all. A scheduled query of what changed since the last run fills the gaps.
+- **A dead-letter queue.** A lasting failure stops before anything is half-written, and becomes a
+  finding with its diagnosis. A person decides the fix, and the replay goes through the same inbox.
+
+Before production, a spike against the ERP sandbox must pass nine tests: duplicates, out-of-order
+events, a missed webhook, a crash mid-write, an unknown product, VAT per market, no customer data in
+the twin, a refused call from the chat, and a burst of orders.
+
+## Diagrams
+
+- [The order connector: a paid order from the shop to the ERP](../diagrams/order-connector.html): How a paid order travels from the shop's webhook through the inbox, the translator and the ERP writer, how the reconciler catches what a webhook missed, and why a second delivery or a replay never makes a second order.
+- [One order event, and every way it can fail](../diagrams/order-event.html): The states of one order event: received, stored, translated, written and read back on its own; a passing failure retried with back-off; a lasting one stopped as a dead letter and raised as a finding, for a person to fix and replay, or close.
