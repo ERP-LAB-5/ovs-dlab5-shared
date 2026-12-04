@@ -2,7 +2,8 @@
 
 The public home of OntoVibeShift's decisions, roadmap, diagrams,
 built into docs.dlab5.net/erp-lab-5/ovs/.
-It describes: ERP-LAB-5/ovs-dlab5-net (private), ERP-LAB-5/ovs-dlab5-edge (private).
+It describes: ERP-LAB-5/ovs-dlab5-net (private), ERP-LAB-5/ovs-dlab5-edge (private),
+ERP-LAB-5/ovs-dlab5-atelier (private).
 
 > **This repository is public.** Read SECURITY.md. No A-Box data, no real
 > names, no account ids, hostnames of cloud resources, keys or local paths.
