@@ -7,6 +7,10 @@
     {
       "private": true,
       "repo": "ERP-LAB-5/ovs-dlab5-edge"
+    },
+    {
+      "private": true,
+      "repo": "ERP-LAB-5/ovs-dlab5-atelier"
     }
   ],
   "description": "An ontology-driven data lifecycle engine: business platforms as one semantic graph, synchronised by reviewable axioms, with a cloud and an edge on the D-LAB-5 templates.",
