@@ -43,6 +43,13 @@ connected ([ADR-0006](adr/0006-stay-live-the-erp-corrected-by-rehearsed-plans.md
    operations report, onboarding a new design, turning a gap into a fix, drift and releases.
 5. The order connector: deterministic, on the twin's mappings, with its health on Mission Control.
 6. A diagram of the three systems, the twin beside the live graph, and the rehearsal path.
+7. Scenes for products (D-18): generated scenes come from an existing service, reused rather than
+   built. They arrive as app exports in the photo folder, or through the shop's own key, which stays
+   on the edge. Each scene is a proposal, marked as generated and linked to its master picture.
+8. Real rooms for art (D-19): an artwork is placed, never generated. It is put in perspective, at
+   its true size, onto a real scene photo, with its pixels unchanged. This runs on the edge, so the
+   cloud stays one backend
+   ([ADR-0007](adr/0007-scenes-are-composed-on-the-edge.md)).
 
 Open: limited-edition counts need stock, which the shop does not track for migrated products.
 
