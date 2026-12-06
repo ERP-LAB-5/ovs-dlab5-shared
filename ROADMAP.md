@@ -18,6 +18,11 @@ Rosetta takes a shop live: one truth in business words, the ERP's terms and the 
   stage; the MCP server next.
 - A security audit of the cloud's public surface, then the go-live: the
   pilot organization copied from stage to production with the same ids.
+- Atelier's first release (0.2.0), the media assistant on a person's own
+  computer. It shows the library as OntoVibeShift holds it, under the shop's
+  file names, and the local pictures in the photo folders. It finds
+  duplicates and look-alikes there. Their fingerprints stay on the computer,
+  and Atelier never moves or deletes a photo. Scenes are not in it.
 
 ## Next
 
@@ -50,6 +55,9 @@ connected ([ADR-0006](adr/0006-stay-live-the-erp-corrected-by-rehearsed-plans.md
    its true size, onto a real scene photo, with its pixels unchanged. This runs on the edge, so the
    cloud stays one backend
    ([ADR-0007](adr/0007-scenes-are-composed-on-the-edge.md)).
+   Scenes come with Atelier's next release, redesigned, together with a
+   local model that recognizes an artwork and proposes its first details.
+   Until then, claude.ai and the site do not offer them.
 
 Open: limited-edition counts need stock, which the shop does not track for migrated products.
 
