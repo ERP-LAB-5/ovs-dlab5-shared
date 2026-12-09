@@ -34,5 +34,5 @@ gallery card's text.
 
 ## Models
 
-- [Ontology layers and a workspace's outcomes](../diagrams/ontology-layers.html): The product T-Box (process, capabilities, system cores) and what one workspace holds against it: as-is, availability, to-be, decisions, customizations and mappings.
+- [Ontology layers: from standards to a workspace's facts](../diagrams/ontology-layers.html): The twin's vocabulary layer by layer: L0 standards, the L1 OVS core, L2 system versions, an organization's Lb and L3 terms, the A-Box, and the SHACL rules that check them.
 

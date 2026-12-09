@@ -2,300 +2,390 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Ontology layers and a workspace's outcomes",
+    "title": "Ontology layers: from standards to a workspace's facts",
     "output": "diagrams/ontology-layers.html",
     "quality_profile": "showcase",
+    "locale": "en",
     "legend": {
       "mode": "auto",
       "entries": {
-        "backend": {
-          "label": "T-Box: product knowledge"
+        "external": {
+          "label": "L0: standard vocabulary"
         },
-        "database": {
-          "label": "A-Box: one workspace"
+        "backend": {
+          "label": "T-Box: the product's terms"
         },
         "cloud": {
-          "label": "Cloud row"
+          "label": "An organization's own terms"
         },
-        "external": {
-          "label": "Standard vocabulary"
+        "database": {
+          "label": "A-Box: one workspace's facts"
+        },
+        "security": {
+          "label": "SHACL rules"
         }
       }
     }
   },
   "components": [
     {
-      "id": "process",
-      "type": "backend",
-      "label": "L1 Process",
-      "sublabel": "B2C order to cash: the steps",
+      "id": "sosa",
+      "type": "external",
+      "label": "SOSA + Data Cube",
+      "sublabel": "L0, W3C, pinned: observations",
       "pos": [
         40,
-        60
+        40
       ],
       "size": [
-        230,
-        72
-      ]
-    },
-    {
-      "id": "capability",
-      "type": "backend",
-      "label": "Lc Capabilities",
-      "sublabel": "Odoo 18.0, Shopify 2026-07",
-      "pos": [
-        40,
-        260
-      ],
-      "size": [
-        230,
-        150
-      ],
-      "tag": "how obtained"
-    },
-    {
-      "id": "system",
-      "type": "backend",
-      "label": "L2 System cores",
-      "sublabel": "models and fields, generated",
-      "pos": [
-        40,
-        540
-      ],
-      "size": [
-        230,
-        150
+        220,
+        64
       ]
     },
     {
       "id": "schemaorg",
       "type": "external",
-      "label": "Schema.org",
-      "sublabel": "graded SKOS matches",
+      "label": "schema.org 30.1",
+      "sublabel": "L0, pinned, never edited",
+      "pos": [
+        1000,
+        450
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "core",
+      "type": "backend",
+      "label": "OVS core 1.0.0",
+      "sublabel": "layers, capabilities, mappings, decisions",
+      "tag": "ovs.ttl",
+      "pos": [
+        670,
+        170
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "process",
+      "type": "backend",
+      "label": "Business process 1.0.0",
+      "sublabel": "steps as SKOS concepts",
+      "tag": "middle of every alignment",
+      "pos": [
+        340,
+        170
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "rosetta",
+      "type": "backend",
+      "label": "Rosetta 1.0.0",
+      "sublabel": "a concept, per system, field by field",
+      "pos": [
+        1000,
+        290
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "looptwin",
+      "type": "backend",
+      "label": "Loop 1.1.0 + twin 1.4.0",
+      "sublabel": "plans, gates, manifest, releases, rooms",
       "pos": [
         40,
-        800
+        290
       ],
       "size": [
-        230,
-        60
+        220,
+        64
       ]
     },
     {
-      "id": "allocation",
-      "type": "database",
-      "label": "To-be allocation",
-      "sublabel": "step: Odoo, Shopify or both",
+      "id": "measure",
+      "type": "backend",
+      "label": "Measure 1.0.0",
+      "sublabel": "metrics, baselines, alerts",
       "pos": [
-        400,
-        68
+        40,
+        170
       ],
       "size": [
-        230,
-        56
+        220,
+        64
       ]
     },
     {
-      "id": "decision",
+      "id": "systems",
+      "type": "backend",
+      "label": "System cores",
+      "sublabel": "Odoo 17/18, Shopify 2026-07, SAP",
+      "tag": "generated",
+      "pos": [
+        670,
+        450
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "capabilities",
+      "type": "backend",
+      "label": "Capabilities",
+      "sublabel": "what a platform can do per step",
+      "pos": [
+        340,
+        450
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "constraints",
+      "type": "backend",
+      "label": "Constraints + events",
+      "sublabel": "limits, known issues, events",
+      "pos": [
+        340,
+        570
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "business",
       "type": "cloud",
-      "label": "Decision row",
-      "sublabel": "reason, option A, B, A+B",
+      "label": "Lb Business vocabulary",
+      "sublabel": "an organization's own words",
       "pos": [
-        760,
-        68
+        340,
+        720
       ],
       "size": [
-        210,
-        56
+        220,
+        64
       ]
     },
     {
-      "id": "availability",
-      "type": "database",
-      "label": "Target availability",
-      "sublabel": "included, installed, licensable",
-      "pos": [
-        400,
-        272
-      ],
-      "size": [
-        230,
-        56
-      ]
-    },
-    {
-      "id": "realisation",
-      "type": "database",
-      "label": "As-is realisation",
-      "sublabel": "which capability, on what evidence",
-      "pos": [
-        400,
-        344
-      ],
-      "size": [
-        230,
-        56
-      ]
-    },
-    {
-      "id": "snapshot",
-      "type": "database",
-      "label": "Discovery run",
-      "sublabel": "snapshot, write-once",
-      "pos": [
-        760,
-        344
-      ],
-      "size": [
-        210,
-        56
-      ]
-    },
-    {
-      "id": "customization",
-      "type": "database",
+      "id": "custom",
+      "type": "cloud",
       "label": "L3 Customizations",
       "sublabel": "what one deployment changed",
       "pos": [
-        400,
-        552
+        670,
+        720
       ],
       "size": [
-        230,
-        56
+        220,
+        64
       ]
     },
     {
-      "id": "mapping",
-      "type": "cloud",
-      "label": "Mapping axioms",
-      "sublabel": "Map: term to term, next",
+      "id": "abox",
+      "type": "database",
+      "label": "A-Box",
+      "sublabel": "one entry per record per language",
+      "tag": "rebuildable",
       "pos": [
-        400,
-        624
+        1000,
+        600
       ],
       "size": [
-        230,
-        56
+        220,
+        64
+      ]
+    },
+    {
+      "id": "layerrules",
+      "type": "security",
+      "label": "Layer rules",
+      "sublabel": "versioned cores, one baseline each",
+      "pos": [
+        670,
+        860
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "aboxrules",
+      "type": "security",
+      "label": "A-Box + twin rules",
+      "sublabel": "and the gates before and after Map",
+      "pos": [
+        1000,
+        860
+      ],
+      "size": [
+        220,
+        64
       ]
     }
   ],
   "boundaries": [
     {
       "kind": "region",
-      "label": "Product T-Box: packages/ontology, public",
+      "label": "L1: OVS core, written by people. Every layer imports ovs.ttl",
       "wraps": [
+        "core",
         "process",
-        "capability",
-        "system"
+        "rosetta",
+        "looptwin",
+        "measure"
       ]
     },
     {
       "kind": "region",
-      "label": "One workspace: in its cloud, never in a repository",
+      "label": "L2: one system at one version",
       "wraps": [
-        "allocation",
-        "decision",
-        "availability",
-        "realisation",
-        "snapshot",
-        "customization",
-        "mapping"
+        "systems",
+        "capabilities",
+        "constraints"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Vault data: only ACME examples are tracked",
+      "wraps": [
+        "business",
+        "custom"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "One workspace: kept in step by the edge",
+      "wraps": [
+        "abox"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "shapes/: run by check.py",
+      "wraps": [
+        "layerrules",
+        "aboxrules"
       ]
     }
   ],
   "connections": [
     {
-      "id": "capability-serves",
-      "from": "capability",
-      "to": "process",
-      "label": "serves steps",
+      "id": "measure-sosa",
+      "from": "measure",
+      "to": "sosa",
+      "label": "observations as"
+    },
+    {
+      "id": "systems-core",
+      "from": "systems",
+      "to": "core",
+      "label": "imports",
       "variant": "emphasis"
     },
     {
-      "id": "capability-implemented",
-      "from": "capability",
-      "to": "system",
-      "label": "implemented by",
-      "variant": "emphasis"
-    },
-    {
-      "id": "system-matches",
-      "from": "system",
+      "id": "systems-schema",
+      "from": "systems",
       "to": "schemaorg",
-      "label": "close, exact, broad"
+      "label": "SKOS matches"
     },
     {
-      "id": "allocation-step",
-      "from": "allocation",
+      "id": "cap-process",
+      "from": "capabilities",
       "to": "process",
-      "label": "a step"
+      "label": "serves steps"
     },
     {
-      "id": "allocation-decision",
-      "from": "allocation",
-      "to": "decision",
-      "label": "an overlap",
+      "id": "cap-systems",
+      "from": "capabilities",
+      "to": "systems",
+      "label": "per version"
+    },
+    {
+      "id": "con-systems",
+      "from": "constraints",
+      "to": "systems",
+      "label": "limits of"
+    },
+    {
+      "id": "rosetta-systems",
+      "from": "rosetta",
+      "to": "systems",
+      "label": "field by field",
+      "variant": "dashed"
+    },
+    {
+      "id": "custom-systems",
+      "from": "custom",
+      "to": "systems",
+      "label": "imports one version",
+      "variant": "emphasis"
+    },
+    {
+      "id": "abox-terms",
+      "from": "abox",
+      "to": "systems",
+      "label": "uses the terms"
+    },
+    {
+      "id": "layer-check",
+      "from": "layerrules",
+      "to": "custom",
+      "label": "checks documents",
       "variant": "security"
     },
     {
-      "id": "availability-capability",
-      "from": "availability",
-      "to": "capability",
-      "label": "has, can get"
-    },
-    {
-      "id": "realisation-capability",
-      "from": "realisation",
-      "to": "capability",
-      "label": "in use"
-    },
-    {
-      "id": "realisation-evidence",
-      "from": "realisation",
-      "to": "snapshot",
-      "label": "evidence",
-      "variant": "dashed"
-    },
-    {
-      "id": "customization-core",
-      "from": "customization",
-      "to": "system",
-      "label": "extends, alters"
-    },
-    {
-      "id": "mapping-terms",
-      "from": "mapping",
-      "to": "system",
-      "label": "subject, object",
-      "variant": "dashed"
+      "id": "abox-check",
+      "from": "aboxrules",
+      "to": "abox",
+      "label": "refuses",
+      "variant": "security"
     }
   ],
   "cards": [
     {
       "dot": "violet",
-      "title": "The product T-Box (ADR-0015, ADR-0018)",
+      "title": "The layers (ADR-0015, ADR-0037)",
       "items": [
-        "L1, the process: tbox/ovs-concepts.ttl. L0, OVS's own terms: tbox/ovs.ttl.",
-        "Lc, per platform and version: what it can do for a step, and how it is obtained (core, edition, plan tier, module, app): capabilities/.",
-        "L2, the data model: systems/. Shopify's is generated from its public Admin API schema by generate/shopify_l2.py; Odoo 18.0's terms are checked against the stock source."
+        "L0: external/sosa.ovs.ttl, qb.ovs.ttl, schema-org.ovs.ttl. generate/schemaorg_check.py says when a newer schema.org is out.",
+        "L1: tbox/ovs.ttl, ovs-concepts, ovs-rosetta, ovs-loop, ovs-twin, ovs-measure, plus metrics/ovs-reliability.ttl. Each is versioned on its own.",
+        "L2: systems/ is generated from each system's own metadata (generate/shopify_l2.py), never edited by hand. capabilities/, constraints/ and events/ sit beside it."
       ]
     },
     {
       "dot": "emerald",
-      "title": "A workspace's outcomes",
+      "title": "What is never tracked",
       "items": [
-        "As-is realisation and target availability, derived on the edge from discovery runs. Availability is never usage.",
-        "To-be allocation: a step both sides could do is a decision a person makes, recorded as the workspace's Decision row.",
-        "L3: what one deployment changed against its L2 version. Never a tracked file."
+        "Lb, the organization's business vocabulary, and L3, what one deployment changed against its L2 version, are vault data. examples/ holds ACME placeholders only.",
+        "The A-Box is machine-written and rebuildable: one entry per source record per language. The edge keeps it in step with the cloud."
       ]
     },
     {
       "dot": "rose",
       "title": "Rules that bite",
       "items": [
-        "Every rule has a document that must fail it: check.py runs them all.",
-        "A-Box rules on every change (shapes/ovs-shapes.ttl); the Map gate once, before Map: every top-level step allocated (shapes/ovs-map-ready.ttl).",
+        "A document is checked together with what it imports: the rules are about the relationship between layers.",
+        "shapes/ovs-layers.ttl: a system core carries its version; a customization imports exactly one version IRI.",
+        "shapes/ovs-shapes.ttl (copied to the edge), ovs-twin.ttl, ovs-map-ready.ttl, ovs-map-complete.ttl. Every rule has an example that must fail it.",
         "All paths are in ovs-dlab5-net, under packages/ontology/."
       ]
     }
